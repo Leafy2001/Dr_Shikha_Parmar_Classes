@@ -6,164 +6,63 @@
   <meta name="description" content="Study material and video lectures from Dr. Shikha Parmar Classes.">
   <title>Dr. Shikha Parmar Classes | Study Material</title>
   <style>
-    :root {
-      --blue: #2457c5;
-      --blue-dark: #19449e;
-      --ink: #202938;
-      --muted: #687386;
-      --line: #e5e9f0;
-      --page: #f7f8fb;
-      --white: #fff;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: var(--page);
-      color: var(--ink);
-      font-family: Arial, Helvetica, sans-serif;
-      line-height: 1.5;
-    }
-    .site-header {
-      background: var(--white);
-      border-bottom: 1px solid var(--line);
-      padding: 28px 18px 24px;
-      text-align: center;
-    }
-    .site-header h1 {
-      margin: 0;
-      color: var(--blue);
-      font-size: clamp(24px, 4vw, 34px);
-      letter-spacing: -.6px;
-    }
-    .site-header p {
-      margin: 7px 0 0;
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-    }
-    main {
-      width: min(760px, calc(100% - 32px));
-      margin: 30px auto 55px;
-    }
-    .search-wrap { position: relative; margin-bottom: 25px; }
-    .search-wrap span {
-      position: absolute; left: 15px; top: 12px;
-      color: var(--muted); font-size: 19px;
-    }
-    #searchInput {
-      width: 100%; height: 46px; padding: 0 15px 0 43px;
-      border: 1px solid var(--line); border-radius: 8px;
-      background: var(--white); color: var(--ink); font-size: 15px;
-      outline: none;
-    }
-    #searchInput:focus {
-      border-color: var(--blue);
-      box-shadow: 0 0 0 3px rgba(36,87,197,.10);
-    }
-    .list-heading {
-      display: flex; justify-content: space-between; align-items: center;
-      gap: 12px; margin-bottom: 12px;
-    }
-    .list-heading h2 { margin: 0; font-size: 18px; }
-    #resultCount { color: var(--muted); font-size: 13px; }
-    #videoList { display: grid; gap: 10px; }
-    .video-button {
-      width: 100%; display: flex; align-items: center; gap: 14px;
-      min-height: 70px; padding: 12px 16px;
-      border: 1px solid var(--line); border-left: 3px solid transparent;
-      border-radius: 10px; background: var(--white); color: var(--ink);
-      text-align: left; font-size: 15px; cursor: pointer;
-      box-shadow: 0 2px 7px rgba(27, 42, 72, .035);
-      transition: border-color .15s ease, background .15s ease, transform .15s ease, box-shadow .15s ease;
-    }
-    .video-button:hover {
-      border-color: #c8d5f1; border-left-color: var(--blue);
-      background: #fbfcff; transform: translateY(-1px);
-      box-shadow: 0 5px 14px rgba(27, 42, 72, .07);
-    }
-    .video-index {
-      width: 34px; height: 34px; flex: 0 0 34px;
-      display: grid; place-items: center; border-radius: 9px;
-      background: #eef3ff; color: var(--blue); font-size: 12px; font-weight: 700;
-    }
-    .play-icon {
-      width: 30px; height: 30px; flex: 0 0 30px;
-      display: grid; place-items: center; border-radius: 50%;
-      background: #fff0f0; color: #d63232; font-size: 11px;
-    }
-    .video-title { flex: 1; font-weight: 600; }
-    .video-subtitle { display: block; margin-top: 2px; color: var(--muted); font-size: 12px; font-weight: 400; }
-    .arrow { color: #8a94a5; font-size: 21px; }
-    .empty-state {
-      display: none; padding: 28px 15px; text-align: center;
-      color: var(--muted); background: var(--white);
-      border: 1px solid var(--line); border-radius: 8px;
-    }
-    .pagination {
-      display: flex; justify-content: center; align-items: center;
-      gap: 14px; margin-top: 22px;
-    }
-    .page-button {
-      padding: 8px 13px; border: 1px solid var(--line);
-      border-radius: 6px; background: var(--white); color: var(--ink);
-      cursor: pointer;
-    }
-    .page-button:disabled { opacity: .4; cursor: default; }
-    #pageInfo { min-width: 48px; text-align: center; color: var(--muted); font-size: 13px; }
-
-    /* Popup */
-    .modal {
-      display: none; position: fixed; inset: 0; z-index: 10;
-      padding: 20px; background: rgba(18, 27, 43, .58);
-      align-items: center; justify-content: center;
-    }
-    .modal.open { display: flex; }
-    .modal-card {
-      width: min(610px, 100%); max-height: 88vh; overflow-y: auto;
-      padding: 22px; border-radius: 12px; background: var(--white);
-      box-shadow: 0 18px 55px rgba(0,0,0,.2);
-      animation: appear .16s ease-out;
-    }
-    @keyframes appear {
-      from { opacity: 0; transform: translateY(7px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .modal-top {
-      display: flex; align-items: flex-start; justify-content: space-between;
-      gap: 15px; margin-bottom: 17px;
-    }
-    .modal-top h2 { margin: 0; font-size: 20px; }
-    .close-button {
-      border: 0; background: transparent; color: var(--muted);
-      font-size: 25px; line-height: 1; cursor: pointer; padding: 0 2px;
-    }
-    .video-frame {
-      width: 100%; aspect-ratio: 16 / 9; overflow: hidden;
-      border-radius: 9px; background: #101010; margin-bottom: 19px;
-    }
-    .video-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
-    .watch-link {
-      display: inline-block; margin: -7px 0 18px;
-      color: #c52d2d; font-size: 13px; font-weight: 700; text-decoration: none;
-    }
-    .watch-link:hover { text-decoration: underline; }
-    .modal-card h3 { margin: 0 0 10px; font-size: 15px; }
-    .document-list { display: grid; gap: 8px; }
-    .document-link {
-      display: flex; justify-content: space-between; gap: 12px;
-      padding: 11px 12px; border: 1px solid var(--line);
-      border-radius: 7px; color: var(--blue); text-decoration: none;
-      font-size: 14px;
-    }
-    .document-link:hover { background: #f7f9ff; }
-    .no-docs { color: var(--muted); font-size: 14px; }
-    body.modal-open { overflow: hidden; }
-    @media (max-width: 480px) {
-      main { margin-top: 22px; }
-      .modal { padding: 12px; }
-      .modal-card { padding: 19px; }
-    }
+    :root { --blue:#2457c5; --ink:#202938; --muted:#687386; --line:#e5e9f0; --page:#f7f8fb; --white:#fff; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--page); color:var(--ink); font-family:Arial,Helvetica,sans-serif; line-height:1.5; }
+    .site-header { background:var(--white); border-bottom:1px solid var(--line); padding:28px 18px 24px; text-align:center; }
+    .site-header h1 { margin:0; color:var(--blue); font-size:clamp(24px,4vw,34px); letter-spacing:-.6px; }
+    .site-header p { margin:7px 0 0; color:var(--muted); font-size:12px; font-weight:700; letter-spacing:1.5px; }
+    main { width:min(1120px,calc(100% - 32px)); margin:30px auto 55px; }
+    .search-wrap { position:relative; margin-bottom:25px; }
+    .search-wrap span { position:absolute; left:15px; top:12px; color:var(--muted); font-size:19px; }
+    #searchInput { width:100%; height:46px; padding:0 15px 0 43px; border:1px solid var(--line); border-radius:8px; background:var(--white); color:var(--ink); font-size:15px; outline:none; }
+    #searchInput:focus { border-color:var(--blue); box-shadow:0 0 0 3px rgba(36,87,197,.10); }
+    .list-heading { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:12px; }
+    .list-heading h2 { margin:0; font-size:18px; }
+    #resultCount { color:var(--muted); font-size:13px; }
+    #videoList { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:17px; }
+    .video-button { width:100%; min-width:0; overflow:hidden; padding:0; border:1px solid var(--line); border-radius:11px; background:var(--white); color:var(--ink); text-align:left; cursor:pointer; box-shadow:0 2px 8px rgba(27,42,72,.045); transition:border-color .15s ease,transform .15s ease,box-shadow .15s ease; }
+    .video-button:hover { border-color:#c3d1ee; transform:translateY(-2px); box-shadow:0 7px 18px rgba(27,42,72,.09); }
+    .thumbnail { position:relative; width:100%; aspect-ratio:16/9; overflow:hidden; display:grid; place-items:center; background:linear-gradient(135deg,#eaf0ff,#dce6fb 55%,#edf2ff); }
+    .thumbnail img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+    .thumbnail-fallback { display:grid; place-items:center; gap:7px; color:var(--blue); font-weight:700; font-size:12px; letter-spacing:.5px; }
+    .thumbnail-fallback .play-symbol { width:48px; height:48px; display:grid; place-items:center; border-radius:50%; background:rgba(255,255,255,.88); box-shadow:0 2px 9px rgba(25,68,158,.12); font-size:17px; }
+    .thumbnail-play { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:46px; height:46px; display:grid; place-items:center; border-radius:50%; background:rgba(20,28,43,.78); color:white; font-size:16px; padding-left:2px; opacity:.94; transition:transform .15s ease; }
+    .video-button:hover .thumbnail-play { transform:translate(-50%,-50%) scale(1.08); }
+    .video-card-info { display:flex; align-items:flex-start; gap:10px; padding:13px 14px 14px; }
+    .video-index { width:29px; height:29px; flex:0 0 29px; display:grid; place-items:center; border-radius:8px; background:#eef3ff; color:var(--blue); font-size:11px; font-weight:700; }
+    .video-title { min-width:0; flex:1; font-weight:600; font-size:14px; line-height:1.4; overflow-wrap:anywhere; }
+    .video-subtitle { display:block; margin-top:4px; color:var(--muted); font-size:11px; font-weight:400; }
+    .arrow { color:#8a94a5; font-size:20px; line-height:1.2; }
+    .empty-state { display:none; padding:28px 15px; text-align:center; color:var(--muted); background:var(--white); border:1px solid var(--line); border-radius:8px; }
+    .status-message { padding:22px 15px; text-align:center; color:var(--muted); background:var(--white); border:1px solid var(--line); border-radius:8px; }
+    .pagination { display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:6px; margin:15px 0 18px; }
+    .pagination-bottom { margin-top:22px; }
+    .page-button,.page-number { min-width:36px; height:36px; padding:0 11px; display:inline-flex; align-items:center; justify-content:center; border:1px solid var(--line); border-radius:8px; background:var(--white); color:#4c586b; font:inherit; font-size:13px; font-weight:600; cursor:pointer; transition:background .15s ease,color .15s ease,border-color .15s ease,transform .15s ease; }
+    .page-button:hover:not(:disabled),.page-number:hover { border-color:#b9c9ee; background:#f1f5ff; color:var(--blue); }
+    .page-button:active:not(:disabled),.page-number:active { transform:scale(.96); }
+    .page-button:disabled { opacity:.38; cursor:default; }
+    .page-number.active { border-color:var(--blue); background:var(--blue); color:#fff; box-shadow:0 2px 6px rgba(36,87,197,.18); cursor:default; }
+    .page-ellipsis { min-width:22px; text-align:center; color:#929bad; font-size:14px; user-select:none; }
+    .modal { display:none; position:fixed; inset:0; z-index:10; padding:20px; background:rgba(18,27,43,.58); align-items:center; justify-content:center; }
+    .modal.open { display:flex; }
+    .modal-card { width:min(610px,100%); max-height:88vh; overflow-y:auto; padding:22px; border-radius:12px; background:var(--white); box-shadow:0 18px 55px rgba(0,0,0,.2); animation:appear .16s ease-out; }
+    @keyframes appear { from { opacity:0; transform:translateY(7px); } to { opacity:1; transform:translateY(0); } }
+    .modal-top { display:flex; align-items:flex-start; justify-content:space-between; gap:15px; margin-bottom:17px; }
+    .modal-top h2 { margin:0; font-size:20px; }
+    .close-button { border:0; background:transparent; color:var(--muted); font-size:25px; line-height:1; cursor:pointer; padding:0 2px; }
+    .video-frame { width:100%; aspect-ratio:16/9; overflow:hidden; border-radius:9px; background:#101010; margin-bottom:19px; }
+    .video-frame iframe { width:100%; height:100%; border:0; display:block; }
+    .watch-link { display:inline-block; margin:-7px 0 18px; color:#c52d2d; font-size:13px; font-weight:700; text-decoration:none; }
+    .watch-link:hover { text-decoration:underline; }
+    .modal-card h3 { margin:0 0 10px; font-size:15px; }
+    .document-list { display:grid; gap:8px; }
+    .document-link { display:flex; justify-content:space-between; gap:12px; padding:11px 12px; border:1px solid var(--line); border-radius:7px; color:var(--blue); text-decoration:none; font-size:14px; }
+    .document-link:hover { background:#f7f9ff; }
+    .no-docs { color:var(--muted); font-size:14px; }
+    body.modal-open { overflow:hidden; }
+    @media (max-width:800px) { #videoList { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; } }
+    @media (max-width:520px) { main { margin-top:22px; } #videoList { grid-template-columns:1fr; gap:12px; } .modal { padding:12px; } .modal-card { padding:19px; } .pagination { gap:4px; } .page-button,.page-number { min-width:32px; height:34px; padding:0 8px; } }
   </style>
 </head>
 <body>
@@ -177,53 +76,16 @@
       <span aria-hidden="true">⌕</span>
       <input id="searchInput" type="search" placeholder="Search videos, topics or chapters..." autocomplete="off" aria-label="Search study material">
     </div>
-
     <div class="list-heading">
       <h2>Available Lectures</h2>
       <span id="resultCount" aria-live="polite"></span>
     </div>
-
-    <div id="videoList"></div>
+    <nav class="pagination" id="paginationTop" aria-label="Video pages, top"></nav>
+    <div id="videoList"><div class="status-message">Loading study material…</div></div>
     <div class="empty-state" id="emptyState">No matching lectures found. Try another search.</div>
-
-    <nav class="pagination" id="pagination" aria-label="Video pages">
-      <button class="page-button" id="prevPage" type="button">Previous</button>
-      <span id="pageInfo"></span>
-      <button class="page-button" id="nextPage" type="button">Next</button>
-    </nav>
+    <nav class="pagination pagination-bottom" id="paginationBottom" aria-label="Video pages, bottom"></nav>
   </main>
 
-  <!-- VIDEO ENTRIES: To add a lecture, copy one .study-item block and edit its details.
-       Add as many document links as you need. Use a full YouTube URL and document URLs. -->
-  <div id="study-material" hidden>
-    <div class="study-item" data-title="Human Circulatory System" data-keywords="biology blood heart arteries veins class 10">
-      <a class="youtube" href="https://www.youtube.com/watch?v=REPLACE_WITH_VIDEO_ID">Watch lecture</a>
-      <a class="document" href="https://example.com/chapter-notes.pdf" data-name="Chapter Notes (PDF)"></a>
-      <a class="document" href="https://example.com/practice-questions.pdf" data-name="Practice Questions (PDF)"></a>
-    </div>
-
-    <div class="study-item" data-title="Respiration in Humans" data-keywords="biology lungs breathing oxygen class 10">
-      <a class="youtube" href="https://www.youtube.com/watch?v=REPLACE_WITH_VIDEO_ID">Watch lecture</a>
-      <a class="document" href="https://example.com/respiration-notes.pdf" data-name="Respiration Notes (PDF)"></a>
-    </div>
-
-    <div class="study-item" data-title="The Human Digestive System" data-keywords="biology digestion stomach intestine enzymes class 10">
-      <a class="youtube" href="https://www.youtube.com/watch?v=REPLACE_WITH_VIDEO_ID">Watch lecture</a>
-      <a class="document" href="https://example.com/digestive-system.pdf" data-name="Study Notes (PDF)"></a>
-    </div>
-
-    <div class="study-item" data-title="Excretory System" data-keywords="biology kidney nephron urine class 10">
-      <a class="youtube" href="https://www.youtube.com/watch?v=REPLACE_WITH_VIDEO_ID">Watch lecture</a>
-      <a class="document" href="https://example.com/excretory-system.pdf" data-name="Chapter Notes (PDF)"></a>
-    </div>
-
-    <div class="study-item" data-title="Nervous System" data-keywords="biology brain neuron spinal cord class 10">
-      <a class="youtube" href="https://www.youtube.com/watch?v=REPLACE_WITH_VIDEO_ID">Watch lecture</a>
-      <a class="document" href="https://example.com/nervous-system.pdf" data-name="Study Material (PDF)"></a>
-    </div>
-  </div>
-
-  <!-- Popup -->
   <div class="modal" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-card">
       <div class="modal-top">
@@ -238,64 +100,97 @@
   </div>
 
   <script>
-    // Change this number to show more or fewer lectures on each page.
-    const VIDEOS_PER_PAGE = 10;
-
-    const entries = Array.from(document.querySelectorAll("#study-material .study-item")).map(item => ({
-      title: item.dataset.title || "Untitled lecture",
-      keywords: item.dataset.keywords || "",
-      youtube: item.querySelector(".youtube")?.href || "",
-      documents: Array.from(item.querySelectorAll(".document")).map(link => ({
-        name: link.dataset.name || link.textContent.trim() || "Study document",
-        url: link.href
-      }))
-    }));
+    // CSV file should sit beside index.html. Change this if you rename the file.
+    const CSV_FILE = "videos.csv";
+    const VIDEOS_PER_PAGE = 6;
 
     const searchInput = document.getElementById("searchInput");
     const videoList = document.getElementById("videoList");
     const emptyState = document.getElementById("emptyState");
     const resultCount = document.getElementById("resultCount");
-    const pagination = document.getElementById("pagination");
-    const prevPage = document.getElementById("prevPage");
-    const nextPage = document.getElementById("nextPage");
-    const pageInfo = document.getElementById("pageInfo");
+    const paginationTop = document.getElementById("paginationTop");
+    const paginationBottom = document.getElementById("paginationBottom");
     const modal = document.getElementById("videoModal");
+    let entries = [];
+    let filteredEntries = [];
     let currentPage = 1;
-    let filteredEntries = entries;
 
-    function renderVideos() {
-      const totalPages = Math.max(1, Math.ceil(filteredEntries.length / VIDEOS_PER_PAGE));
-      currentPage = Math.min(currentPage, totalPages);
-      const start = (currentPage - 1) * VIDEOS_PER_PAGE;
-      const pageEntries = filteredEntries.slice(start, start + VIDEOS_PER_PAGE);
-
-      videoList.innerHTML = "";
-      pageEntries.forEach((video, index) => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "video-button";
-        button.innerHTML = '<span class="video-index"></span><span class="play-icon" aria-hidden="true">▶</span><span class="video-title"><span class="title-text"></span><span class="video-subtitle">Video lecture &amp; study material</span></span><span class="arrow" aria-hidden="true">›</span>';
-        button.querySelector(".video-index").textContent = String(start + index + 1).padStart(2, "0");
-        button.querySelector(".title-text").textContent = video.title;
-        button.addEventListener("click", () => openModal(video));
-        videoList.appendChild(button);
-      });
-
-      emptyState.style.display = filteredEntries.length ? "none" : "block";
-      resultCount.textContent = `${filteredEntries.length} lecture${filteredEntries.length === 1 ? "" : "s"}`;
-      pagination.style.display = filteredEntries.length > VIDEOS_PER_PAGE ? "flex" : "none";
-      pageInfo.textContent = `${currentPage} / ${totalPages}`;
-      prevPage.disabled = currentPage === 1;
-      nextPage.disabled = currentPage === totalPages;
+    // CSV parser supports commas, quotes and line breaks inside quoted cells.
+    function parseCSV(text) {
+      const rows = [];
+      let row = [], cell = "", quoted = false;
+      for (let i = 0; i < text.length; i++) {
+        const char = text[i];
+        if (quoted) {
+          if (char === '"' && text[i + 1] === '"') { cell += '"'; i++; }
+          else if (char === '"') quoted = false;
+          else cell += char;
+        } else if (char === '"') quoted = true;
+        else if (char === ",") { row.push(cell.trim()); cell = ""; }
+        else if (char === "\n") { row.push(cell.trim()); rows.push(row); row = []; cell = ""; }
+        else if (char !== "\r") cell += char;
+      }
+      if (cell.length || row.length) { row.push(cell.trim()); rows.push(row); }
+      return rows.filter(r => r.some(value => value !== ""));
     }
 
-    function filterVideos() {
-      const query = searchInput.value.trim().toLowerCase();
-      filteredEntries = entries.filter(video =>
-        `${video.title} ${video.keywords}`.toLowerCase().includes(query)
-      );
-      currentPage = 1;
-      renderVideos();
+    function entriesFromCSV(csvText) {
+      const rows = parseCSV(csvText);
+      if (rows.length < 2) return [];
+      const headers = rows[0].map(value => value.replace(/^\uFEFF/, "").trim());
+      const normalized = headers.map(value => value.toLowerCase());
+      const videoUrlIndex = normalized.indexOf("video url") >= 0 ? normalized.indexOf("video url") : 0;
+      const titleIndex = normalized.indexOf("video title");
+      const keywordsIndex = normalized.indexOf("keywords");
+      const documentIndexes = headers.map((name, index) => ({ name, index }))
+        .filter(item => item.index !== videoUrlIndex && item.index !== titleIndex && item.index !== keywordsIndex && item.name);
+
+      return rows.slice(1).map((row, rowIndex) => {
+        const youtube = (row[videoUrlIndex] || "").trim();
+        if (!youtube) return null;
+        const title = titleIndex >= 0 && row[titleIndex]
+          ? row[titleIndex].trim()
+          : `Video ${rowIndex + 1}`;
+        const keywords = keywordsIndex >= 0 ? (row[keywordsIndex] || "") : "";
+        const documents = [];
+        documentIndexes.forEach(column => {
+          const value = (row[column.index] || "").trim();
+          if (!value) return;
+          // Add multiple links in one cell separated by commas.
+          // Pipe separators are also accepted for compatibility with older sheets.
+          const urls = value.split(/[,|]/).map(url => url.trim()).filter(Boolean);
+          urls.forEach((url, index) => {
+            const label = urls.length > 1
+              ? `${column.name} ${index + 1}`
+              : (column.name || `Document ${index + 1}`);
+            documents.push({ name: label, url });
+          });
+        });
+        return { title, keywords, youtube, documents };
+      }).filter(Boolean);
+    }
+
+    async function loadVideos() {
+      try {
+        // Cache-busting query + no-store asks the browser to check the CSV on each visit.
+        const response = await fetch(`${CSV_FILE}?v=${Date.now()}`, { cache: "no-store" });
+        if (!response.ok) throw new Error(`Could not load ${CSV_FILE} (${response.status})`);
+        const csvText = await response.text();
+        entries = entriesFromCSV(csvText);
+        filteredEntries = entries;
+        if (!entries.length) {
+          videoList.innerHTML = '<div class="status-message">No lectures found in videos.csv. Add lecture rows to your spreadsheet and upload the CSV.</div>';
+          resultCount.textContent = "0 lectures";
+          paginationTop.style.display = "none";
+          paginationBottom.style.display = "none";
+          return;
+        }
+        renderVideos();
+      } catch (error) {
+        console.error(error);
+        videoList.innerHTML = '<div class="status-message">Study material could not be loaded. Please check that videos.csv is uploaded beside index.html and try again.</div>';
+        resultCount.textContent = "";
+      }
     }
 
     function getYouTubeId(url) {
@@ -307,6 +202,84 @@
         const marker = parts.findIndex(part => ["embed", "shorts", "live"].includes(part));
         return marker >= 0 ? parts[marker + 1] : "";
       } catch { return ""; }
+    }
+
+    function renderVideos() {
+      const totalPages = Math.max(1, Math.ceil(filteredEntries.length / VIDEOS_PER_PAGE));
+      currentPage = Math.min(currentPage, totalPages);
+      const start = (currentPage - 1) * VIDEOS_PER_PAGE;
+      const pageEntries = filteredEntries.slice(start, start + VIDEOS_PER_PAGE);
+      videoList.innerHTML = "";
+
+      pageEntries.forEach((video, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "video-button";
+        button.innerHTML = '<span class="thumbnail"><span class="thumbnail-fallback"><span class="play-symbol">▶</span><span>VIDEO LECTURE</span></span><span class="thumbnail-play" aria-hidden="true">▶</span></span><span class="video-card-info"><span class="video-index"></span><span class="video-title"><span class="title-text"></span><span class="video-subtitle">Video lecture &amp; study material</span></span><span class="arrow" aria-hidden="true">›</span></span>';
+        button.querySelector(".video-index").textContent = String(start + index + 1).padStart(2, "0");
+        button.querySelector(".title-text").textContent = video.title;
+        const videoId = getYouTubeId(video.youtube);
+        if (videoId) {
+          const thumbnail = document.createElement("img");
+          thumbnail.src = `https://i.ytimg.com/vi/${encodeURIComponent(videoId)}/hqdefault.jpg`;
+          thumbnail.alt = "";
+          thumbnail.loading = "lazy";
+          thumbnail.decoding = "async";
+          thumbnail.fetchPriority = "low";
+          thumbnail.addEventListener("error", () => thumbnail.remove(), { once: true });
+          button.querySelector(".thumbnail").appendChild(thumbnail);
+        }
+        button.addEventListener("click", () => openModal(video));
+        videoList.appendChild(button);
+      });
+
+      emptyState.style.display = filteredEntries.length ? "none" : "block";
+      resultCount.textContent = `${filteredEntries.length} lecture${filteredEntries.length === 1 ? "" : "s"}`;
+      renderPagination(paginationTop, totalPages);
+      renderPagination(paginationBottom, totalPages);
+    }
+
+    function renderPagination(container, totalPages) {
+      container.innerHTML = "";
+      container.style.display = totalPages > 1 ? "flex" : "none";
+      if (totalPages <= 1) return;
+      const prev = document.createElement("button");
+      prev.type = "button"; prev.className = "page-button"; prev.textContent = "PREV";
+      prev.disabled = currentPage === 1; prev.dataset.page = String(currentPage - 1);
+      container.appendChild(prev);
+      const pages = new Set([1, 2, 3, currentPage - 1, currentPage, currentPage + 1, totalPages]);
+      const visiblePages = [...pages].filter(page => page >= 1 && page <= totalPages).sort((a, b) => a - b);
+      let previousPage = 0;
+      visiblePages.forEach(page => {
+        if (page - previousPage > 1) {
+          const dots = document.createElement("span"); dots.className = "page-ellipsis"; dots.textContent = "…";
+          container.appendChild(dots);
+        }
+        const button = document.createElement("button");
+        button.type = "button"; button.className = "page-number" + (page === currentPage ? " active" : "");
+        button.textContent = String(page); button.dataset.page = String(page);
+        if (page === currentPage) button.setAttribute("aria-current", "page");
+        container.appendChild(button); previousPage = page;
+      });
+      const next = document.createElement("button");
+      next.type = "button"; next.className = "page-button"; next.textContent = "NEXT";
+      next.disabled = currentPage === totalPages; next.dataset.page = String(currentPage + 1);
+      container.appendChild(next);
+    }
+
+    function handlePaginationClick(event) {
+      const button = event.target.closest("button[data-page]");
+      if (!button || button.disabled) return;
+      currentPage = Number(button.dataset.page);
+      renderVideos();
+      document.getElementById("videoList").scrollIntoView({ behavior:"smooth", block:"start" });
+    }
+
+    function filterVideos() {
+      const query = searchInput.value.trim().toLowerCase();
+      filteredEntries = entries.filter(video => `${video.title} ${video.keywords}`.toLowerCase().includes(query));
+      currentPage = 1;
+      renderVideos();
     }
 
     function openModal(video) {
@@ -321,11 +294,8 @@
         iframe.title = video.title;
         iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
         iframe.allowFullscreen = true;
-        videoFrame.appendChild(iframe);
-        videoFrame.style.display = "block";
-      } else {
-        videoFrame.style.display = "none";
-      }
+        videoFrame.appendChild(iframe); videoFrame.style.display = "block";
+      } else videoFrame.style.display = "none";
       youtubeLink.href = video.youtube || "#";
       youtubeLink.style.display = video.youtube ? "inline-block" : "none";
 
@@ -334,42 +304,29 @@
       if (video.documents.length) {
         video.documents.forEach(doc => {
           const link = document.createElement("a");
-          link.className = "document-link";
-          link.href = doc.url;
-          link.target = "_blank";
-          link.rel = "noopener noreferrer";
+          link.className = "document-link"; link.href = doc.url; link.target = "_blank"; link.rel = "noopener noreferrer";
           link.innerHTML = '<span></span><span aria-hidden="true">↗</span>';
           link.querySelector("span").textContent = doc.name;
           documentList.appendChild(link);
         });
-      } else {
-        documentList.innerHTML = '<p class="no-docs">No documents have been added for this lecture yet.</p>';
-      }
-
-      modal.classList.add("open");
-      document.body.classList.add("modal-open");
+      } else documentList.innerHTML = '<p class="no-docs">No documents have been added for this lecture yet.</p>';
+      modal.classList.add("open"); document.body.classList.add("modal-open");
       document.getElementById("closeModal").focus();
     }
 
     function closeModal() {
-      modal.classList.remove("open");
-      document.body.classList.remove("modal-open");
-      // Stop playback when the popup closes.
+      modal.classList.remove("open"); document.body.classList.remove("modal-open");
       document.getElementById("videoFrame").innerHTML = "";
     }
 
     searchInput.addEventListener("input", filterVideos);
-    prevPage.addEventListener("click", () => { currentPage--; renderVideos(); });
-    nextPage.addEventListener("click", () => { currentPage++; renderVideos(); });
+    paginationTop.addEventListener("click", handlePaginationClick);
+    paginationBottom.addEventListener("click", handlePaginationClick);
     document.getElementById("closeModal").addEventListener("click", closeModal);
-    modal.addEventListener("click", event => {
-      if (event.target === modal) closeModal();
-    });
-    document.addEventListener("keydown", event => {
-      if (event.key === "Escape" && modal.classList.contains("open")) closeModal();
-    });
+    modal.addEventListener("click", event => { if (event.target === modal) closeModal(); });
+    document.addEventListener("keydown", event => { if (event.key === "Escape" && modal.classList.contains("open")) closeModal(); });
 
-    renderVideos();
+    loadVideos();
   </script>
 </body>
 </html>
